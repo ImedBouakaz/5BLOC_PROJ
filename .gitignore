@@ -1,1 +1,50 @@
+# Secrets (clés privées, clés API Sepolia/Infura/Alchemy/Pinata...)
 .env
+.env.*
+!.env.example
+
+# Dépendances
+node_modules/
+
+# Hardhat
+artifacts/
+cache/
+cache_hardhat/
+typechain/
+typechain-types/
+coverage/
+coverage.json
+ignition/deployments/chain-31337/
+.openzeppelin/unknown-*.json
+
+# Build front-end
+dist/
+build/
+.next/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Rapports de gas / divers outils
+gas-report.txt
+.nyc_output/
+
+# Éditeurs / IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code (réglages locaux)
+.claude/settings.local.json
