@@ -10,6 +10,7 @@ interface IWineNFT {
         TokenType tokenType;
         uint256 value;
         string certificateCid;
+        string metadataCid;
         address[] previousOwners;
         uint64 createdAt;
         uint64 lastTransferAt;
@@ -57,8 +58,7 @@ interface IWineNFT {
         WineType wineType,
         uint16 vintage,
         string calldata origin,
-        string calldata location,
-        string calldata certificateCid
+        string calldata metadataCid
     ) external returns (uint256 tokenId);
 
     function certify(uint256 tokenId, string calldata location, string calldata certificateCid) external;
@@ -70,13 +70,11 @@ interface IWineNFT {
     /// @dev La valeur du fut est repartie equitablement entre les caisses creees.
     function bottleBarrelToCases(uint256 barrelId) external returns (uint256[] memory caseIds);
 
-    /// @notice Convertit un fut en 300 bouteilles (irreversible).
-    /// @dev La valeur du fut est repartie equitablement entre les bouteilles.
-    /// Cette fonction cree 300 tokens en une transaction, ce qui risque de
-    /// depasser la limite de gas d'un bloc. Piste, a trancher: une version
-    /// partielle bottleBarrelToBottles(uint256 barrelId, uint256 count),
-    /// appelee plusieurs fois jusqu'a ce que le fut soit vide.
-    function bottleBarrelToBottles(uint256 barrelId) external returns (uint256[] memory bottleIds);
+    /// @notice Tire `count` bouteilles d'un fut (irreversible).
+    /// @dev 300 bouteilles d'un coup depassent la limite de gas d'un bloc, donc
+    /// on appelle la fonction plusieurs fois. Le fut garde son volume restant
+    /// et il est brule quand il est vide.
+    function bottleBarrelToBottles(uint256 barrelId, uint256 count) external returns (uint256[] memory bottleIds);
 
     /// @notice Regroupe 12 bouteilles identiques en une caisse.
     /// @dev La valeur de la caisse est la somme de la valeur des bouteilles.
@@ -95,6 +93,8 @@ interface IWineNFT {
     function getWineInfo(uint256 tokenId) external view returns (WineInfo memory);
     function volumeOf(TokenType tokenType) external pure returns (uint256 centiliters);
     function holdingOf(address account) external view returns (uint256 centiliters);
+    function tokenVolume(uint256 tokenId) external view returns (uint256 centiliters);
+    function nextActionAt(address account) external view returns (uint256 timestamp);
 
     // Configuration
     function cooldownDuration() external view returns (uint256 seconds_);
