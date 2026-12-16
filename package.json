@@ -1,0 +1,30 @@
+{
+  "name": "5bloc_proj",
+  "version": "1.0.0",
+  "description": "Certification de grands crus sur blockchain",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ImedBouakaz/5BLOC_PROJ.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ImedBouakaz/5BLOC_PROJ/issues"
+  },
+  "homepage": "https://github.com/ImedBouakaz/5BLOC_PROJ#readme",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "dotenv": "^18.0.10"
+  }
+}
